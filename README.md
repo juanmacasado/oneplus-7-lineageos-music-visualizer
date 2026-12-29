@@ -1,19 +1,11 @@
-# OnePlus 12 YAAP Music Visualizer
+# OnePlus 7 LineageOS Music Visualizer
 
-[![Verify](https://github.com/juanmacasado/oneplus-12-yaap-music-visualizer/actions/workflows/verify.yml/badge.svg)](https://github.com/juanmacasado/oneplus-12-yaap-music-visualizer/actions/workflows/verify.yml)
-[![Release](https://img.shields.io/github/v/release/juanmacasado/oneplus-12-yaap-music-visualizer?include_prereleases&sort=semver)](https://github.com/juanmacasado/oneplus-12-yaap-music-visualizer/releases)
+[![Verify](https://github.com/juanmacasado/oneplus-7-lineageos-music-visualizer/actions/workflows/verify.yml/badge.svg)](https://github.com/juanmacasado/oneplus-7-lineageos-music-visualizer/actions/workflows/verify.yml)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
 
-Full-screen album artwork and a real FFT audio visualizer on the lock screen of **YAAP** on the **OnePlus 12 (`waffle`)**, as an Xposed module for SystemUI.
+Full-screen album artwork and a real FFT audio visualizer on the lock screen of **LineageOS** and **Infinity-X** on the **OnePlus 7 (`guacamoleb`)**, as an Xposed module for SystemUI.
 
-> **Unofficial project.** YAAP Music Visualizer is independent and is not affiliated with, or endorsed by, the YAAP team. Please report problems here, not to YAAP.
-
-<p align="center">
-  <img src="docs/images/lock-screen-bars.webp" width="24%" alt="Lock screen with blurred album artwork and solid bars in the color of the media player">
-  <img src="docs/images/lock-screen-neon.webp" width="24%" alt="The same lock screen with neon bars">
-  <img src="docs/images/lock-screen-waveform.webp" width="24%" alt="The same lock screen with a filled waveform">
-  <img src="docs/images/settings.webp" width="24%" alt="Settings with a live preview of Pulse, its style and its color">
-</p>
+> **Unofficial project.** LineageOS Music Visualizer is independent and is not affiliated with, or endorsed by, LineageOS or Infinity-X. Please report problems here, not to them.
 
 ## Features
 
@@ -24,32 +16,32 @@ Full-screen album artwork and a real FFT audio visualizer on the lock screen of 
 
 ## Requirements
 
-- OnePlus 12 (`waffle`) running YAAP based on Android 15, 16 or 17.
+- OnePlus 7 (`guacamoleb`) with LineageOS based on Android 15, 16 or 17, or Infinity-X based on Android 17.
 - Root with Zygisk, and an Xposed framework that supports the legacy Xposed API. Development used Vector 2.2 with NeoZygisk 2.4.
 
-Other ROMs and devices are not supported. The module recognizes YAAP `waffle` builds without depending on an OTA date, but each OTA's SystemUI still has to match. See [compatibility and OTA checks](docs/COMPATIBILITY.md).
+Other ROMs and devices are not supported. The module recognizes these builds without depending on an OTA date, but each OTA's SystemUI still has to match. See [compatibility and OTA checks](docs/COMPATIBILITY.md).
 
-| YAAP on OnePlus 12 | Status |
+| ROM | Status |
 | --- | --- |
-| Android 17 (API 37) | Verified on hardware with 0.4.0-beta.2 on the YAAP build of 2026-12-08: artwork, Pulse on the speaker and over Bluetooth, transitions, fingerprint and settings. |
-| Android 15 and 16 (API 35–36) | Supported from YAAP source; not yet verified on hardware. |
+| Infinity-X 4.3 (Android 17) | Being tested on hardware with the 2026-12-22 build: artwork, Pulse on the speaker, fingerprint and face unlock work. |
+| LineageOS 22.2, 23.2 and 24.0 (Android 15 to 17) | Supported from LineageOS source; not yet verified on hardware. |
 | Later versions | Checked at startup; the module disables itself if SystemUI changed. |
+
+Infinity-X has its own lock screen visualizer. Turn it off in the ROM settings, or both are drawn at the same time.
 
 ## Installation
 
-1. Download `YAAP-Music-Visualizer-<version>.apk` from [Releases](https://github.com/juanmacasado/oneplus-12-yaap-music-visualizer/releases). `SHA256SUMS` next to it has the checksum.
+1. There is no release yet. Build the APK as described in [Building](docs/BUILDING.md).
 2. Install it and enable the module for **System UI** (`com.android.systemui`) in your Xposed manager. Reload SystemUI or reboot.
 3. With both effects still off, check that PIN and fingerprint unlock work. Then enable **Full-screen album artwork** and **Audio visualizer** in the app and play some music; they start with a recommended setup that you can adjust.
-
-**Upgrading from 0.3.0-alpha.2 or earlier:** those releases used the package ID `dev.yaap.musicenhancer`. Android treats the new ID `io.github.juanmacasado.musicvisualizer` as a different app, so disable the old module in your Xposed manager, uninstall it, then install the new release and set your options again.
 
 ## Troubleshooting
 
 - **Artwork does not appear:** artwork depends on what the music app publishes to Android. Check that the lock screen shows notifications and media at all.
-- **Pulse shows no bars:** some audio routes may not expose an FFT. The speaker and Bluetooth are verified; USB DACs, Hi-Res and offload playback are not yet. Silence produces no bars on purpose.
+- **Pulse shows no bars:** some audio routes may not expose an FFT. Only the speaker is verified on this phone. Silence produces no bars on purpose.
 - **Nothing appears at all:** open the app and check **Module status** at the top. It says whether the module is loaded and, if it stopped, why.
 - **Something misbehaves:** open the app and tap **Disable both effects**, or disable the module in your Xposed manager. [Recovery](docs/RECOVERY.md) also covers doing it over ADB.
-- **Reporting a bug:** tap **Copy diagnostic** in the app and paste it into a [bug report](https://github.com/juanmacasado/oneplus-12-yaap-music-visualizer/issues/new/choose). If you can, add the short output of `adb logcat -s YAAPMusicVisualizer`. Neither contains song titles.
+- **Reporting a bug:** tap **Copy diagnostic** in the app and paste it into a [bug report](https://github.com/juanmacasado/oneplus-7-lineageos-music-visualizer/issues/new/choose). If you can, add the short output of `adb logcat -s LineageOSMusicVisualizer`. Neither contains song titles.
 
 ## Development
 
@@ -57,9 +49,9 @@ Open the project in Android Studio or run `bash scripts/check-local.sh`. Start w
 
 ## Related projects
 
-- [OnePlus 12 YAAP FOD Color Fix](https://github.com/juanmacasado/oneplus-12-yaap-fod-color-fix): keeps the display colors of the OnePlus 12 after a fingerprint unlock.
-- [OnePlus 12 YAAP SUSFS](https://github.com/juanmacasado/oneplus-12-yaap-susfs): hides root mounts from apps on the OnePlus 12 with YAAP.
+- [OnePlus 12 YAAP Music Visualizer](https://github.com/juanmacasado/oneplus-12-yaap-music-visualizer): the module this one is based on, for the OnePlus 12 with YAAP.
+- [OnePlus 7 Wide AMOLED Gamut](https://github.com/juanmacasado/oneplus-7-wide-amoled-gamut): adds the native Wide AMOLED Gamut color profile to LineageOS-based ROMs on the OnePlus 7.
 
 ## License
 
-Copyright (C) 2026 YAAP Music Visualizer contributors. Licensed under the [GNU General Public License v3.0 or later](LICENSE), except the parts that keep the [Apache License 2.0](LICENSES/Apache-2.0.txt). See [NOTICE](NOTICE) for attribution. Versions up to 0.4.0-alpha.3 were released under GPL-3.0-only. YAAP, Android, Vector and Poweramp are separate projects and trademarks of their owners.
+Copyright (C) 2026 LineageOS Music Visualizer contributors. Licensed under the [GNU General Public License v3.0 or later](LICENSE), except the parts that keep the [Apache License 2.0](LICENSES/Apache-2.0.txt). See [NOTICE](NOTICE) for attribution. LineageOS, Infinity-X, YAAP, Android, Vector and Poweramp are separate projects and trademarks of their owners.

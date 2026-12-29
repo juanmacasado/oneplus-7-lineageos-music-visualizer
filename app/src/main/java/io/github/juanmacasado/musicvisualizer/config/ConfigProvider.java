@@ -20,7 +20,7 @@ import java.util.function.Consumer;
  * thing SystemUI may send is the module's status, which is kept in memory.
  */
 public final class ConfigProvider extends ContentProvider {
-    public static final String AUTHORITY = "io.github.juanmacasado.musicvisualizer.config";
+    public static final String AUTHORITY = "io.github.juanmacasado.musicvisualizer.oneplus7.config";
     public static final Uri URI = Uri.parse("content://" + AUTHORITY + "/config");
     public static final String PREFS = "settings";
 
@@ -92,7 +92,7 @@ public final class ConfigProvider extends ContentProvider {
     @Override
     public String getType(Uri u) {
         enforceReader();
-        return "vnd.android.cursor.item/vnd.yaap.config";
+        return "vnd.android.cursor.item/vnd.musicvisualizer.config";
     }
 
     @Override

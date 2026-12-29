@@ -25,7 +25,7 @@ public final class Diagnostic {
             ModuleStatus status,
             boolean outdated,
             Options o) {
-        StringBuilder text = new StringBuilder("YAAP Music Visualizer ").append(version);
+        StringBuilder text = new StringBuilder("LineageOS Music Visualizer ").append(version);
         line(text, "ROM", rom);
         String built =
                 DateTimeFormatter.ISO_LOCAL_DATE

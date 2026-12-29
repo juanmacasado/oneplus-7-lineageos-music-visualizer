@@ -61,11 +61,11 @@ jobs:
           git worktree add --detach "$source" "refs/tags/$TAG"
           # The current build recipe also covers tags made before release builds existed.
           cp scripts/build-sdk.sh scripts/check-apk.py scripts/dex_inventory.py "$source/scripts/"
-          YME_BUILD_TYPE=release bash "$source/scripts/build-sdk.sh" "$RUNNER_TEMP/rebuilt"
+          LMV_BUILD_TYPE=release bash "$source/scripts/build-sdk.sh" "$RUNNER_TEMP/rebuilt"
       - name: Verify the signed APK on the draft
         shell: bash
         run: |
-          apk="YAAP-Music-Visualizer-${TAG#v}.apk"
+          apk="LineageOS-Music-Visualizer-${TAG#v}.apk"
           assets="$RUNNER_TEMP/release-assets"
           mkdir -- "$assets"
           release=$(gh release view "$TAG" --json isDraft,isPrerelease,assets)
@@ -80,7 +80,7 @@ jobs:
           printf '%s  %s\n' "$APK_SHA256" "$apk" > "$assets/SHA256SUMS"
           (cd "$assets" && sha256sum --check SHA256SUMS)
           bash scripts/check-release-apk.sh "$assets/$apk" "$TAG"
-          python3 scripts/compare-apk-content.py "$assets/$apk" "$RUNNER_TEMP/rebuilt/YAAP-Music-Visualizer-unsigned.apk"
+          python3 scripts/compare-apk-content.py "$assets/$apk" "$RUNNER_TEMP/rebuilt/LineageOS-Music-Visualizer-unsigned.apk"
       - name: Publish the verified release
         shell: bash
         run: |
@@ -90,5 +90,5 @@ jobs:
           else
             flags=(--prerelease)
           fi
-          gh release edit "$TAG" --title "YAAP Music Visualizer ${TAG#v}" \
+          gh release edit "$TAG" --title "LineageOS Music Visualizer ${TAG#v}" \
             --notes-file "docs/releases/$TAG.md" "${flags[@]}" --draft=false

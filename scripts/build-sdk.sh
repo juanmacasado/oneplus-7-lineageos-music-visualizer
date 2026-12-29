@@ -7,11 +7,11 @@ cd "$project_dir"
 sdk_dir=${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}
 build_dir=${1:?Usage: build-sdk.sh /absolute/path/to/new-output-directory}
 api_jar=${XPOSED_API_JAR:?Point XPOSED_API_JAR to the official Xposed API 82 jar}
-build_type=${YME_BUILD_TYPE:-debug}
+build_type=${LMV_BUILD_TYPE:-debug}
 aapt_flags=()
 case "$build_type" in
     debug)
-        signing_key=${YME_SIGNING_KEY:?Point YME_SIGNING_KEY to the local debug keystore}
+        signing_key=${LMV_SIGNING_KEY:?Point LMV_SIGNING_KEY to the local debug keystore}
         [[ -f "$signing_key" ]]
         aapt_flags+=(--debug-mode)
         ;;
@@ -24,16 +24,16 @@ settings_text=$(python3 -c '
 from pathlib import Path
 import re
 gradle = Path("app/build.gradle").read_text()
-for name in ["applicationId", "compileSdk", "buildToolsVersion", "minSdk", "targetSdk", "versionCode", "versionName"]:
+for name in ["namespace", "applicationId", "compileSdk", "buildToolsVersion", "minSdk", "targetSdk", "versionCode", "versionName"]:
     value = re.search(rf"^\s*{name} +(?:\x27([^\x27]+)\x27|(\d+))\s*$", gradle, re.MULTILINE)
     if value is None:
         raise SystemExit(f"Missing literal {name} in app/build.gradle")
     print(value.group(1) or value.group(2))
 ')
 mapfile -t settings <<< "$settings_text"
-[[ ${#settings[@]} == 7 && -n "$sdk_dir" && "$build_dir" = /* ]]
-tools_dir=$sdk_dir/build-tools/${settings[2]}
-android_jar=$sdk_dir/platforms/android-${settings[1]}/android.jar
+[[ ${#settings[@]} == 8 && -n "$sdk_dir" && "$build_dir" = /* ]]
+tools_dir=$sdk_dir/build-tools/${settings[3]}
+android_jar=$sdk_dir/platforms/android-${settings[2]}/android.jar
 [[ -f "$android_jar" && -f "$api_jar" ]]
 [[ $(sha256sum "$api_jar" | cut -d ' ' -f 1) == f48c635f1c7469fdec0e00ad2ea0b7a6b2f5b55065784a35b7ca3a84615e8e25 ]]
 mkdir -- "$build_dir"
@@ -48,14 +48,15 @@ Path(sys.argv[1]).write_text(manifest.replace('<manifest ', f'<manifest package=
 PY
 "$tools_dir/aapt2" compile --dir app/src/main/res -o "$build_dir/resources.zip"
 "$tools_dir/aapt2" link -I "$android_jar" --manifest "$build_dir/AndroidManifest.xml" \
-    --min-sdk-version "${settings[3]}" --target-sdk-version "${settings[4]}" \
-    --version-code "${settings[5]}" --version-name "${settings[6]}" "${aapt_flags[@]}" \
+    --rename-manifest-package "${settings[1]}" \
+    --min-sdk-version "${settings[4]}" --target-sdk-version "${settings[5]}" \
+    --version-code "${settings[6]}" --version-name "${settings[7]}" "${aapt_flags[@]}" \
     -A app/src/main/assets --java "$build_dir/gen" -o "$build_dir/resources.apk" "$build_dir/resources.zip"
 
 mapfile -d '' -t sources < <(find app/src/main/java "$build_dir/gen" -name '*.java' -print0 | sort -z)
 javac --release 17 -Xlint:all -Werror -cp "$android_jar:$api_jar" -d "$build_dir/classes" "${sources[@]}"
 mapfile -d '' -t bytecode < <(find "$build_dir/classes" -name '*.class' -print0 | sort -z)
-"$tools_dir/d8" "--$build_type" --min-api "${settings[3]}" --lib "$android_jar" --classpath "$api_jar" \
+"$tools_dir/d8" "--$build_type" --min-api "${settings[4]}" --lib "$android_jar" --classpath "$api_jar" \
     --output "$build_dir/dex" "${bytecode[@]}"
 python3 - "$build_dir" <<'PY'
 import sys
@@ -74,16 +75,16 @@ with ZipFile(build / 'resources.apk') as resources, ZipFile(build / 'unaligned.a
 PY
 "$tools_dir/zipalign" -f 4 "$build_dir/unaligned.apk" "$build_dir/aligned.apk"
 if [[ "$build_type" == release ]]; then
-    mv -- "$build_dir/aligned.apk" "$build_dir/YAAP-Music-Visualizer-unsigned.apk"
-    python3 scripts/check-apk.py "$build_dir/YAAP-Music-Visualizer-unsigned.apk"
-    sha256sum "$build_dir/YAAP-Music-Visualizer-unsigned.apk"
+    mv -- "$build_dir/aligned.apk" "$build_dir/LineageOS-Music-Visualizer-unsigned.apk"
+    python3 scripts/check-apk.py "$build_dir/LineageOS-Music-Visualizer-unsigned.apk"
+    sha256sum "$build_dir/LineageOS-Music-Visualizer-unsigned.apk"
     exit 0
 fi
 
 "$tools_dir/apksigner" sign --ks "$signing_key" --ks-key-alias androiddebugkey --ks-pass pass:android \
     --key-pass pass:android --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true \
-    --v4-signing-enabled false --out "$build_dir/YAAP-Music-Visualizer.apk" "$build_dir/aligned.apk"
-"$tools_dir/zipalign" -c 4 "$build_dir/YAAP-Music-Visualizer.apk"
-"$tools_dir/apksigner" verify --verbose --print-certs "$build_dir/YAAP-Music-Visualizer.apk"
-python3 scripts/check-apk.py "$build_dir/YAAP-Music-Visualizer.apk"
-sha256sum "$build_dir/YAAP-Music-Visualizer.apk"
+    --v4-signing-enabled false --out "$build_dir/LineageOS-Music-Visualizer.apk" "$build_dir/aligned.apk"
+"$tools_dir/zipalign" -c 4 "$build_dir/LineageOS-Music-Visualizer.apk"
+"$tools_dir/apksigner" verify --verbose --print-certs "$build_dir/LineageOS-Music-Visualizer.apk"
+python3 scripts/check-apk.py "$build_dir/LineageOS-Music-Visualizer.apk"
+sha256sum "$build_dir/LineageOS-Music-Visualizer.apk"

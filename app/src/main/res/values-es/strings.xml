@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_subtitle">Portada del álbum y visualizador de audio en la pantalla de bloqueo</string>
-    <string name="unsupported_device">Solo vista previa. Este módulo necesita YAAP en el OnePlus 12.</string>
+    <string name="unsupported_device">Solo vista previa. Este módulo necesita un OnePlus 7 con LineageOS o Infinity-X.</string>
 
     <string name="section_status">Estado del módulo</string>
     <string name="status_checking">Comprobando…</string>
@@ -14,8 +14,8 @@
     <string name="status_update_detail">SystemUI sigue con la versión anterior. Recarga SystemUI en tu gestor de Xposed o reinicia el móvil.</string>
     <string name="status_not_loaded">Sin cargar</string>
     <string name="status_not_loaded_detail">SystemUI no ha contestado. Activa el módulo para la interfaz del sistema en tu gestor de Xposed y después recarga SystemUI o reinicia el móvil. También aparece justo después de actualizar desde la 0.4.0-alpha.4 o una anterior.</string>
-    <string name="status_incompatible">No compatible con esta versión de YAAP</string>
-    <string name="status_incompatible_detail">Esta versión de YAAP ha cambiado algo que el módulo necesita, así que se queda apagado. Mira si hay una versión nueva o avisa del problema con el diagnóstico de abajo.</string>
+    <string name="status_incompatible">No compatible con esta versión de la ROM</string>
+    <string name="status_incompatible_detail">Esta versión de la ROM ha cambiado algo que el módulo necesita, así que se queda apagado. Mira si hay una versión nueva o avisa del problema con el diagnóstico de abajo.</string>
     <string name="status_stopped">Parado por un error</string>
     <string name="status_stopped_detail">El módulo se ha apagado hasta que se reinicie SystemUI. Recarga SystemUI para volver a intentarlo. Si sigue pasando, avisa con el diagnóstico de abajo.</string>
     <string name="status_paused">En pausa por seguridad</string>
@@ -79,7 +79,7 @@
     <string name="players_all">Todos los reproductores</string>
     <string name="disable_effects">Apagar los dos efectos</string>
     <string name="footer_hint">Los efectos aparecen cuando suena música y la pantalla de bloqueo está encendida.</string>
-    <string name="version_line">%1$s · OnePlus 12</string>
+    <string name="version_line">%1$s · OnePlus 7</string>
     <string name="unknown_version">Versión desconocida</string>
 
     <!-- Slider readouts. -->

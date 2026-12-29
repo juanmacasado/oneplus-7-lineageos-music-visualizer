@@ -9,6 +9,6 @@ public final class Constants {
 
     /** Names a worker thread so it can be told apart from SystemUI's own threads. */
     public static String threadName(String role) {
-        return "YAAPMV-" + role;
+        return "LMV-" + role;
     }
 }

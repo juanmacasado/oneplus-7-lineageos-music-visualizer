@@ -1,5 +1,5 @@
 name: Bug report
-description: Something does not work on YAAP for OnePlus 12.
+description: Something does not work on the OnePlus 7.
 labels: [bug]
 body:
   - type: markdown
@@ -18,9 +18,9 @@ body:
   - type: input
     id: rom
     attributes:
-      label: YAAP version
+      label: ROM version
       description: The full version name from Settings → About phone.
-      placeholder: 17-Vanilla-waffle-20261208
+      placeholder: 24.0-20261222-NIGHTLY-guacamoleb
     validations:
       required: true
   - type: input
@@ -54,5 +54,5 @@ body:
     id: log
     attributes:
       label: Log excerpt
-      description: The shortest relevant part of `adb logcat -s YAAPMusicVisualizer`.
+      description: The shortest relevant part of `adb logcat -s LineageOSMusicVisualizer`.
       render: text

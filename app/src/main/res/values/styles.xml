@@ -1,5 +1,5 @@
 <resources>
-    <style name="Theme.YaapMusicVisualizer" parent="android:style/Theme.Material.NoActionBar">
+    <style name="Theme.MusicVisualizer" parent="android:style/Theme.Material.NoActionBar">
         <item name="android:windowBackground">#000000</item>
         <item name="android:colorBackground">#000000</item>
         <item name="android:colorAccent">#83E5CD</item>

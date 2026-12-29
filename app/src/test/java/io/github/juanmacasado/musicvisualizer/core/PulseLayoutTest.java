@@ -7,7 +7,7 @@ import java.util.Map;
 import org.junit.Test;
 
 public final class PulseLayoutTest {
-    private static final float D = 3.5f; // OnePlus 12 density
+    private static final float D = 3.5f; // a 1440p screen
 
     private static PulseLayout layout(int width, int height, Map<String, ?> values) {
         return PulseLayout.of(width, height, D, new Options(values));

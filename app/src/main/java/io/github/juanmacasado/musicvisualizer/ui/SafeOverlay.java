@@ -10,7 +10,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
 
-/** A transparent hole excludes the sensor plus margin from both art and FFT. */
+/** A transparent hole excludes the sensor from both art and FFT. */
 public final class SafeOverlay extends FrameLayout {
     private static final long APPEAR_MS = 250, LEAVE_MS = 300;
     private final Path hole = new Path();
@@ -64,13 +64,12 @@ public final class SafeOverlay extends FrameLayout {
         });
     }
 
+    /** The bounds that SystemUI reports are already as large as its fingerprint icon. */
     public void sensor(Rect displayBounds) {
         int[] pos = new int[2];
         getLocationOnScreen(pos);
         RectF r = new RectF(displayBounds);
         r.offset(-pos[0], -pos[1]);
-        float extra = 24 * getResources().getDisplayMetrics().density;
-        r.inset(-extra, -extra);
         hole.reset();
         hole.addOval(r, Path.Direction.CW);
         invalidate();

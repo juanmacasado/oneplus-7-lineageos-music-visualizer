@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">YAAP Music Visualizer</string>
+    <string name="app_name" translatable="false">LineageOS Music Visualizer</string>
     <string name="settings_subtitle">Album artwork and audio visualizer on the lock screen</string>
-    <string name="unsupported_device">Preview only. This module requires YAAP on OnePlus 12.</string>
+    <string name="unsupported_device">Preview only. This module requires a OnePlus 7 with LineageOS or Infinity-X.</string>
 
     <string name="section_status">Module status</string>
     <string name="status_checking">Checking…</string>
@@ -16,7 +16,7 @@
     <string name="status_not_loaded">Not loaded</string>
     <string name="status_not_loaded_detail">SystemUI did not answer. Enable the module for System UI in your Xposed manager, then reload SystemUI or reboot. This also appears right after updating from 0.4.0-alpha.4 or earlier.</string>
     <string name="status_incompatible">Not compatible with this build</string>
-    <string name="status_incompatible_detail">This YAAP build changed something the module needs, so it stays off. Check for a new version, or report it with the diagnostic below.</string>
+    <string name="status_incompatible_detail">This ROM build changed something the module needs, so it stays off. Check for a new version, or report it with the diagnostic below.</string>
     <string name="status_stopped">Stopped after an error</string>
     <string name="status_stopped_detail">The module turned itself off until SystemUI restarts. Reload SystemUI to try again. If it keeps happening, report it with the diagnostic below.</string>
     <string name="status_paused">Paused for safety</string>
@@ -80,7 +80,7 @@
     <string name="players_all">All players</string>
     <string name="disable_effects">Disable both effects</string>
     <string name="footer_hint">Effects appear when music is playing and the lock screen is awake.</string>
-    <string name="version_line">%1$s · OnePlus 12</string>
+    <string name="version_line">%1$s · OnePlus 7</string>
     <string name="unknown_version">Unknown version</string>
 
     <!-- Slider readouts. -->

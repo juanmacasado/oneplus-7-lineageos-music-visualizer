@@ -113,6 +113,7 @@ public final class SystemUiContract {
     public static final String SCRIM_IN_FRONT_ID = "scrim_in_front";
     public static final String BOUNCER_ID = "keyguard_bouncer_container";
     public static final String KEYGUARD_ROOT_ID = "keyguard_root_view";
+    public static final String PANEL_ID = "notification_panel";
 
     public static final List<TypeSpec> TYPES =
             List.of(
@@ -136,8 +137,8 @@ public final class SystemUiContract {
                     new TypeSpec(SHADE_ROOT, List.of("shade.NotificationShadeWindowView"), false));
 
     /**
-     * Window states that hide the overlay, with the SDK in which YAAP introduced each one. Any that
-     * is present is checked at runtime.
+     * Window states that hide the overlay, with the SDK in which each one appears. Any that is
+     * present is checked at runtime.
      */
     public static final List<FieldSpec> WINDOW_GUARDS =
             List.of(

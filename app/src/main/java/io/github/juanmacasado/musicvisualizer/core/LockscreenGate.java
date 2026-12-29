@@ -43,7 +43,7 @@ public final class LockscreenGate {
     }
 
     /**
-     * The window-state part of the gate. YAAP's lock screen itself expands the shade window, so the
+     * The window-state part of the gate. The lock screen itself expands the shade window, so the
      * dedicated QS flag is among the guards and the status bar state must be KEYGUARD.
      */
     public static String windowBlock(LockscreenSignals s) throws ReflectiveOperationException {

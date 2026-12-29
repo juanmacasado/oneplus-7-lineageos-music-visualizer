@@ -21,12 +21,14 @@ import android.view.Surface;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import io.github.juanmacasado.musicvisualizer.audio.PulseCapture;
 import io.github.juanmacasado.musicvisualizer.config.ConfigClient;
 import io.github.juanmacasado.musicvisualizer.config.StatusReporter;
 import io.github.juanmacasado.musicvisualizer.core.AlbumColors;
 import io.github.juanmacasado.musicvisualizer.core.Constants;
 import io.github.juanmacasado.musicvisualizer.core.HapticsMode;
+import io.github.juanmacasado.musicvisualizer.core.LayerOrder;
 import io.github.juanmacasado.musicvisualizer.core.LockscreenGate;
 import io.github.juanmacasado.musicvisualizer.core.LockscreenPrivacy;
 import io.github.juanmacasado.musicvisualizer.core.Options;
@@ -259,7 +261,7 @@ public final class VisualizerRuntime {
 
     private void refreshMediaSource() throws ReflectiveOperationException {
         if (mediaManager == null) return;
-        // YAAP can update these fields on its executor after dispatchUpdateMediaMetaData.
+        // SystemUI can update these fields on its executor after dispatchUpdateMediaMetaData.
         // Read them directly once the lockscreen is eligible instead of using an old snapshot.
         MediaController current = (MediaController) Reflect.get(mediaManager, MEDIA_CONTROLLER);
         MediaMetadata metadata = (MediaMetadata) Reflect.get(mediaManager, MEDIA_METADATA);
@@ -348,7 +350,8 @@ public final class VisualizerRuntime {
             return overlay.getParent() != null
                     && root.findViewById(id(SCRIM_BEHIND_ID)) == behind
                     && behind.getParent() == overlay.getParent()
-                    && front.getParent() == overlay.getParent();
+                    && front.getParent() == overlay.getParent()
+                    && raise();
         behind = root.findViewById(id(SCRIM_BEHIND_ID));
         front = root.findViewById(id(SCRIM_IN_FRONT_ID));
         bouncer = root.findViewById(id(BOUNCER_ID));
@@ -362,13 +365,39 @@ public final class VisualizerRuntime {
         if (front.getParent() != parent
                 || keyguard.getParent() != parent
                 || bouncer.getParent() != parent) return false;
-        int index = parent.indexOfChild(behind) + 1;
-        if (index <= 0
-                || parent.indexOfChild(keyguard) < index
-                || parent.indexOfChild(front) < index) return false;
+        int scrim = parent.indexOfChild(behind), limit = layerLimit(parent);
+        if (limit <= scrim) return false;
+        int index = LayerOrder.overlayIndex(scrim, limit, at -> isImage(parent, at));
         overlay = new SafeOverlay(context);
         overlay.art.configure(options);
         overlay.pulse.configure(options, pulseTint(), false);
+        parent.addView(overlay, index, new FrameLayout.LayoutParams(-1, -1));
+        return true;
+    }
+
+    /** The first layer that must stay above the overlay. */
+    private int layerLimit(ViewGroup parent) {
+        int limit = Math.min(parent.indexOfChild(keyguard), parent.indexOfChild(front));
+        View panel = root.findViewById(id(PANEL_ID));
+        int at = panel == null ? -1 : parent.indexOfChild(panel);
+        return at > parent.indexOfChild(behind) ? Math.min(limit, at) : limit;
+    }
+
+    private static boolean isImage(ViewGroup parent, int at) {
+        return parent.getChildAt(at) instanceof ImageView;
+    }
+
+    /** Moves the overlay up when the ROM has added its own artwork over it. */
+    private boolean raise() {
+        ViewGroup parent = (ViewGroup) overlay.getParent();
+        int limit = layerLimit(parent);
+        if (limit <= parent.indexOfChild(behind)) return false;
+        if (!LayerOrder.covered(parent.indexOfChild(overlay), limit, at -> isImage(parent, at)))
+            return true;
+        parent.removeView(overlay);
+        int index =
+                LayerOrder.overlayIndex(
+                        parent.indexOfChild(behind), layerLimit(parent), at -> isImage(parent, at));
         parent.addView(overlay, index, new FrameLayout.LayoutParams(-1, -1));
         return true;
     }

@@ -2,11 +2,10 @@
 
 | Branch | Minimum evidence | What is still unknown |
 | --- | --- | --- |
-| [YAAP Android 15](https://github.com/yaap/frameworks_base/tree/9ab65f600375e61dc1426aee60b63480cd6461cd) | Source-based `NotificationMediaManager` alias, full UDFPS method signatures and older window-state fixture | Device APK verification and runtime behavior |
-| [YAAP Android 16](https://github.com/yaap/frameworks_base/tree/5e14009d3ff7f8b8d4b80d317cddc246b63f3028) | Source-based window-state fixture and full UDFPS signatures | Device APK verification and runtime behavior |
-| [YAAP Android 17](https://github.com/yaap/frameworks_base/tree/ce9ef34bf4908e6b57eefc914ce6f488a0c9b84d) | One OnePlus 12 build verified during development for lock screen artwork and pause/resume, with PIN and fingerprint checked in passive mode. Public alpha checked against that SystemUI APK. | Other OTA builds, PIN and fingerprint with artwork active, the public alpha at runtime, and per-route FFT behavior |
+| Infinity-X 4.3 (Android 17) | All 48 members of the contract found in the SystemUI APK of the 2026-12-22 build. Artwork, Pulse on the speaker with OpenTubeX, fingerprint and face unlock checked on the device on 2026-12-30. | PIN, other routes, transitions and daily use |
+| LineageOS [22.2](https://github.com/LineageOS/android_frameworks_base/tree/lineage-22.2), [23.2](https://github.com/LineageOS/android_frameworks_base/tree/lineage-23.2) and [24.0](https://github.com/LineageOS/android_frameworks_base/tree/lineage-24.0) (Android 15, 16 and 17) | Every member that the contract requires on each version, and the layer order, found in the source on 2026-12-30 | Device APK verification and runtime behavior |
 
-The device identifier is [YAAP's OnePlus 12 `waffle` product](https://github.com/yaap/device_oneplus_waffle). The bootstrapping code checks the fingerprint family rather than a dated build ID. It verifies required class, field and method signatures before it installs hooks. Known Android 15 and 16 differences are conditional. Required safety signals remain mandatory. The hook installer can use either verified shade attachment method and selects the full UDFPS handlers by signature. Missing optional media-art fields only affect that artwork source. The app never rewrites SystemUI or intercepts input for its overlay.
+LineageOS and Infinity-X report the fingerprint of the stock system, so the bootstrapping code checks `ro.build.flavor` instead, such as `lineage_guacamoleb-userdebug` or `infinity_guacamoleb-user`, rather than a dated build ID. It verifies required class, field and method signatures before it installs hooks. Known Android 15 and 16 differences are conditional. Required safety signals remain mandatory. The hook installer can use either verified shade attachment method and selects the full UDFPS handlers by signature. Missing optional media-art fields only affect that artwork source. The app never rewrites SystemUI or intercepts input for its overlay.
 
 ## Checking an OTA
 
@@ -31,6 +30,6 @@ Use SDK 35 for Android 15 and 36 for Android 16. The checker reads class definit
 | Lock screen privacy settings | Hiding notifications or lock screen media hides both effects. With sensitive content hidden, artwork and album colors still show. |
 | Resolution change and rotation | Render only with valid, aligned sensor geometry. |
 | Pulse only | Bars respond to locally played audio. Silence or unavailable FFT produces no fabricated bars. |
-| Bluetooth, USB, Hi-Res or offload | Verify each route separately. The module does not switch audio routing. Bluetooth is in daily use by the maintainer; USB, Hi-Res and offload are still unverified. |
+| Bluetooth, USB, Hi-Res or offload | Verify each route separately. The module does not switch audio routing. Only the speaker is verified. |
 | Bass vibration | "Only while Pulse is shown" ticks only with Pulse on screen; "Whenever music plays" also ticks with the screen off or unlocked. Turning off media vibration in Android silences both. |
 | Both effects | Artwork and FFT work together after the independent checks pass. |

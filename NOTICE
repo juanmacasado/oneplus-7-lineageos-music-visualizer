@@ -1,9 +1,14 @@
-YAAP Music Visualizer
+LineageOS Music Visualizer
+Copyright 2026 LineageOS Music Visualizer contributors
+
+This is a modified version of OnePlus 12 YAAP Music Visualizer
+(https://github.com/juanmacasado/oneplus-12-yaap-music-visualizer, commit
+5f93c56057e6), adapted to the OnePlus 7 in December 2026. Both are distributed
+under GPL-3.0-or-later.
+
 Copyright 2026 YAAP Music Visualizer contributors
 
-The original module source in this repository is distributed under
-GPL-3.0-or-later. Versions up to 0.4.0-alpha.3 were released under GPL-3.0-only.
-The earlier development version of this source was licensed under Apache-2.0.
+An earlier development version of that source was licensed under Apache-2.0.
 Its attribution is retained below and its license is in LICENSES/Apache-2.0.txt.
 
 Copyright 2026 YAAP Music Enhancer contributors
@@ -46,6 +51,7 @@ under Apache-2.0, rewritten in Java.
 Copyright 2018 The Android Open Source Project
 Copyright (C) 2015 The CyanogenMod Project
 
-YAAP, Android, Vector, NeoZygisk and Poweramp are separate upstream projects.
+LineageOS, Infinity-X, YAAP, Android, Vector, NeoZygisk and Poweramp are
+separate upstream projects.
 This repository does not include their APKs, source trees or signing keys.
 The Xposed API is a compile-time dependency only.

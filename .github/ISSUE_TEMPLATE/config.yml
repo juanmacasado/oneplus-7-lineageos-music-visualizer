@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: Report a security problem
-    url: https://github.com/juanmacasado/oneplus-12-yaap-music-visualizer/security/advisories/new
+    url: https://github.com/juanmacasado/oneplus-7-lineageos-music-visualizer/security/advisories/new
     about: Problems with unlocking, SystemUI stability or exposure of private media. Reported privately.

@@ -12,6 +12,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import io.github.juanmacasado.musicvisualizer.R;
+import io.github.juanmacasado.musicvisualizer.core.BuildFlavor;
 import io.github.juanmacasado.musicvisualizer.core.Diagnostic;
 import io.github.juanmacasado.musicvisualizer.core.ModuleStatus;
 import io.github.juanmacasado.musicvisualizer.core.ModuleStatus.State;
@@ -134,12 +135,15 @@ final class StatusCard {
                                 + " (SDK "
                                 + Build.VERSION.SDK_INT
                                 + "), "
-                                + Build.FINGERPRINT,
+                                + Build.FINGERPRINT
+                                + " ("
+                                + BuildFlavor.read()
+                                + ")",
                         Build.TIME,
                         latest,
                         latest != null && outdated(latest),
                         new Options(prefs.getAll()));
         context.getSystemService(ClipboardManager.class)
-                .setPrimaryClip(ClipData.newPlainText("YAAP Music Visualizer", report));
+                .setPrimaryClip(ClipData.newPlainText("LineageOS Music Visualizer", report));
     }
 }

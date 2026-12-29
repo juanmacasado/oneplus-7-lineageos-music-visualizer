@@ -26,7 +26,7 @@ public final class ContractVerifierTest {
     }
 
     @Test
-    public void acceptsSystemUiShapedLikeYaap() throws Exception {
+    public void acceptsTheAndroid17Shape() throws Exception {
         ContractVerifier.Verified verified = ContractVerifier.verify(hiding(), 37);
         assertEquals(
                 "com.android.systemui.media.NotificationMediaManager",

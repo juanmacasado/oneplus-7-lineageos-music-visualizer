@@ -51,17 +51,17 @@ jobs:
           python3 scripts/check-packaging.py
           keytool -genkeypair -keystore "$RUNNER_TEMP/debug.p12" -storetype PKCS12 \
             -storepass android -keypass android -alias androiddebugkey \
-            -dname 'CN=YAAP Music Visualizer CI Debug' -keyalg RSA -keysize 2048 -validity 10000
-          export YME_SIGNING_KEY="$RUNNER_TEMP/debug.p12"
+            -dname 'CN=LineageOS Music Visualizer CI Debug' -keyalg RSA -keysize 2048 -validity 10000
+          export LMV_SIGNING_KEY="$RUNNER_TEMP/debug.p12"
           bash scripts/build-sdk.sh "$RUNNER_TEMP/build-a"
           bash scripts/build-sdk.sh "$RUNNER_TEMP/build-b"
-          cmp "$RUNNER_TEMP/build-a/YAAP-Music-Visualizer.apk" "$RUNNER_TEMP/build-b/YAAP-Music-Visualizer.apk"
-          YME_BUILD_TYPE=release bash scripts/build-sdk.sh "$RUNNER_TEMP/build-release"
+          cmp "$RUNNER_TEMP/build-a/LineageOS-Music-Visualizer.apk" "$RUNNER_TEMP/build-b/LineageOS-Music-Visualizer.apk"
+          LMV_BUILD_TYPE=release bash scripts/build-sdk.sh "$RUNNER_TEMP/build-release"
       - name: Keep the unsigned release APK for signing
         if: github.event_name == 'push'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: YAAP-Music-Visualizer-unsigned-${{ github.sha }}
-          path: ${{ runner.temp }}/build-release/YAAP-Music-Visualizer-unsigned.apk
+          name: LineageOS-Music-Visualizer-unsigned-${{ github.sha }}
+          path: ${{ runner.temp }}/build-release/LineageOS-Music-Visualizer-unsigned.apk
           if-no-files-found: error
           retention-days: 30

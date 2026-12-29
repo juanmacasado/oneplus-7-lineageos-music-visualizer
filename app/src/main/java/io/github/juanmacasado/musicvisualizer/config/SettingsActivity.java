@@ -22,6 +22,7 @@ import android.widget.SeekBar;
 import android.widget.Switch;
 import android.widget.TextView;
 import io.github.juanmacasado.musicvisualizer.R;
+import io.github.juanmacasado.musicvisualizer.core.BuildFlavor;
 import io.github.juanmacasado.musicvisualizer.core.Options;
 import io.github.juanmacasado.musicvisualizer.core.PulseColorMode;
 import io.github.juanmacasado.musicvisualizer.core.PulseStyleId;
@@ -73,7 +74,7 @@ public final class SettingsActivity extends Activity {
         title.setAccessibilityHeading(true);
         layout.addView(title);
         ui.add(layout, ui.text(getString(R.string.settings_subtitle), 14, Widgets.SECONDARY), 6);
-        if (!TargetPolicy.isSupportedFamily(Build.VERSION.SDK_INT, Build.FINGERPRINT)) {
+        if (!TargetPolicy.isSupported(Build.VERSION.SDK_INT, BuildFlavor.read())) {
             ui.add(layout, ui.text(getString(R.string.unsupported_device), 14, Widgets.ACCENT), 10);
         } else {
             status = addStatus(ui.section(layout, getString(R.string.section_status), 24));

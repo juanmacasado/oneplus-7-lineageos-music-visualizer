@@ -42,7 +42,7 @@ public final class NotificationArtwork {
                             Notification.EXTRA_MEDIA_SESSION, MediaSession.Token.class)))
                 return null;
 
-            // YAAP has already resolved and sized optional artwork for its own media card.
+            // SystemUI has already resolved and sized optional artwork for its own media card.
             Icon mediaArtwork = fromMediaData(manager, key, token, player, title);
             if (mediaArtwork != null) return mediaArtwork;
             return sameTitle(title, notification.extras.getCharSequence(Notification.EXTRA_TITLE))

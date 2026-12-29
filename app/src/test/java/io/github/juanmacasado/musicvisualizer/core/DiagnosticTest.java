@@ -25,7 +25,7 @@ public final class DiagnosticTest {
                         "/data/app/x/base.apk");
         assertEquals(
                 """
-                YAAP Music Visualizer 1.0
+                LineageOS Music Visualizer 1.0
                 ROM: ROM
                 ROM build date: 2025-12-08
                 Status: STOPPED

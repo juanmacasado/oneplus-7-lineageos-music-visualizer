@@ -7,9 +7,7 @@ import static org.junit.Assert.assertThrows;
 
 import org.junit.Test;
 
-/**
- * Window-state fixtures shaped like YAAP's NotificationShadeWindowState on each Android version.
- */
+/** Window-state fixtures shaped like NotificationShadeWindowState on each Android version. */
 public final class LockscreenStateTest {
     @SuppressWarnings("unused") // Fields are read by reflection.
     private static class State15 {

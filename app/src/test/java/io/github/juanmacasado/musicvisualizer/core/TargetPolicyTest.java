@@ -8,27 +8,32 @@ import org.junit.Test;
 
 public final class TargetPolicyTest {
     @Test
-    public void acceptsYaapWaffleBuilds() {
-        assertTrue(
-                TargetPolicy.isSupportedFamily(
-                        37, "OnePlus/yaap_waffle/waffle:17/a/b:user/release-keys"));
-        assertTrue(
-                "OTA and flavor independent",
-                TargetPolicy.isSupportedFamily(
-                        38, "OnePlus/yaap_waffle_gapps/waffle:18/new/date:user/release-keys"));
+    public void acceptsLineage() {
+        assertTrue(TargetPolicy.isSupported(35, "lineage_guacamoleb-userdebug"));
+        assertTrue(TargetPolicy.isSupported(37, "lineage_guacamoleb-user"));
+        assertTrue(TargetPolicy.isSupported(38, "lineage_guacamoleb-eng"));
     }
 
     @Test
-    public void rejectsOtherRomsDevicesAndOlderAndroid() {
-        assertFalse(
-                TargetPolicy.isSupportedFamily(
-                        37, "OnePlus/lineage_waffle/waffle:17/a/b:user/release-keys"));
-        assertFalse(
-                TargetPolicy.isSupportedFamily(
-                        37, "OnePlus/yaap_waffle/other:17/a/b:user/release-keys"));
-        assertFalse(
-                TargetPolicy.isSupportedFamily(
-                        34, "OnePlus/yaap_waffle/waffle:14/a/b:user/release-keys"));
-        assertFalse(TargetPolicy.isSupportedFamily(37, null));
+    public void acceptsInfinity() {
+        assertTrue(TargetPolicy.isSupported(37, "infinity_guacamoleb-user"));
+        assertTrue(TargetPolicy.isSupported(38, "infinity_guacamoleb-userdebug"));
+    }
+
+    @Test
+    public void rejectsOlderAndroid() {
+        assertFalse(TargetPolicy.isSupported(34, "lineage_guacamoleb-userdebug"));
+        assertFalse(TargetPolicy.isSupported(36, "infinity_guacamoleb-user"));
+    }
+
+    @Test
+    public void rejectsOtherDevicesAndRoms() {
+        assertFalse(TargetPolicy.isSupported(37, "lineage_guacamole-userdebug"));
+        assertFalse(TargetPolicy.isSupported(37, "infinity_guacamole-user"));
+        assertFalse(TargetPolicy.isSupported(37, "xlineage_guacamoleb-user"));
+        assertFalse(TargetPolicy.isSupported(37, "lineage_guacamoleb_custom-user"));
+        assertFalse(TargetPolicy.isSupported(37, "OnePlus7-user"));
+        assertFalse(TargetPolicy.isSupported(37, ""));
+        assertFalse(TargetPolicy.isSupported(37, null));
     }
 }
