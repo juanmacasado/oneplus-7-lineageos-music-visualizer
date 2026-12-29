@@ -1,6 +1,7 @@
 # OnePlus 7 LineageOS Music Visualizer
 
 [![Verify](https://github.com/juanmacasado/oneplus-7-lineageos-music-visualizer/actions/workflows/verify.yml/badge.svg)](https://github.com/juanmacasado/oneplus-7-lineageos-music-visualizer/actions/workflows/verify.yml)
+[![Release](https://img.shields.io/github/v/release/juanmacasado/oneplus-7-lineageos-music-visualizer?include_prereleases&sort=semver)](https://github.com/juanmacasado/oneplus-7-lineageos-music-visualizer/releases)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
 
 Full-screen album artwork and a real FFT audio visualizer on the lock screen of **LineageOS** and **Infinity-X** on the **OnePlus 7 (`guacamoleb`)**, as an Xposed module for SystemUI.
@@ -23,7 +24,7 @@ Other ROMs and devices are not supported. The module recognizes these builds wit
 
 | ROM | Status |
 | --- | --- |
-| Infinity-X 4.3 (Android 17) | Being tested on hardware with the 2026-12-22 build: artwork, Pulse on the speaker, PIN, fingerprint and face unlock work. |
+| Infinity-X 4.3 (Android 17) | Tested on hardware on the 2026-12-22 build: artwork, Pulse on the speaker, PIN, fingerprint and face unlock work. |
 | LineageOS 22.2, 23.2 and 24.0 (Android 15 to 17) | Supported from LineageOS source; not yet verified on hardware. |
 | Later versions | Checked at startup; the module disables itself if SystemUI changed. |
 
@@ -31,7 +32,7 @@ Infinity-X has its own lock screen visualizer. Turn it off in the ROM settings, 
 
 ## Installation
 
-1. There is no release yet. Build the APK as described in [Building](docs/BUILDING.md).
+1. Download `LineageOS-Music-Visualizer-<version>.apk` from [Releases](https://github.com/juanmacasado/oneplus-7-lineageos-music-visualizer/releases). `SHA256SUMS` next to it has the checksum.
 2. Install it and enable the module for **System UI** (`com.android.systemui`) in your Xposed manager. Reload SystemUI or reboot.
 3. With both effects still off, check that PIN and fingerprint unlock work. Then enable **Full-screen album artwork** and **Audio visualizer** in the app and play some music; they start with a recommended setup that you can adjust.
 

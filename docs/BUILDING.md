@@ -52,7 +52,7 @@ Releases are signed locally. The release key and its password stay outside Git a
 3. Sign it and attach it to a draft release, marked as a prerelease unless the tag is stable. Then start **Publish signed APK** on `main` with the tag and the signed APK's SHA-256.
 
 ```bash
-tag=v0.1.0-alpha.1
+tag=v0.1.0-beta.1
 commit=$(git rev-parse "$tag^{commit}")
 gh run download -n "LineageOS-Music-Visualizer-unsigned-$commit" -D build/ci-release
 apk="build/LineageOS-Music-Visualizer-${tag#v}.apk"

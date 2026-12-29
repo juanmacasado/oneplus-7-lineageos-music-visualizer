@@ -1,8 +1,10 @@
 # Changelog
 
-Notable changes to LineageOS Music Visualizer. Versions follow [Semantic Versioning](https://semver.org/).
+Notable changes to LineageOS Music Visualizer. Versions follow [Semantic Versioning](https://semver.org/); release notes for each tag are in [docs/releases](docs/releases).
 
 ## Unreleased
+
+## 0.1.0-beta.1 – 2026-12-30
 
 First version, based on [OnePlus 12 YAAP Music Visualizer](https://github.com/juanmacasado/oneplus-12-yaap-music-visualizer) 0.4.0-beta.2, with the same effects and settings.
 
