@@ -23,7 +23,7 @@ Other ROMs and devices are not supported. The module recognizes these builds wit
 
 | ROM | Status |
 | --- | --- |
-| Infinity-X 4.3 (Android 17) | Being tested on hardware with the 2026-12-22 build: artwork, Pulse on the speaker, fingerprint and face unlock work. |
+| Infinity-X 4.3 (Android 17) | Being tested on hardware with the 2026-12-22 build: artwork, Pulse on the speaker, PIN, fingerprint and face unlock work. |
 | LineageOS 22.2, 23.2 and 24.0 (Android 15 to 17) | Supported from LineageOS source; not yet verified on hardware. |
 | Later versions | Checked at startup; the module disables itself if SystemUI changed. |
 

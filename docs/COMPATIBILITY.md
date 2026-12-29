@@ -2,7 +2,7 @@
 
 | Branch | Minimum evidence | What is still unknown |
 | --- | --- | --- |
-| Infinity-X 4.3 (Android 17) | All 48 members of the contract found in the SystemUI APK of the 2026-12-22 build. Artwork, Pulse on the speaker with OpenTubeX, fingerprint and face unlock checked on the device on 2026-12-30. | PIN, other routes, transitions and daily use |
+| Infinity-X 4.3 (Android 17) | All 48 members of the contract found in the SystemUI APK of the 2026-12-22 build. Artwork, Pulse on the speaker with OpenTubeX, PIN, fingerprint and face unlock checked on the device on 2026-12-30. | Other routes, transitions and daily use |
 | LineageOS [22.2](https://github.com/LineageOS/android_frameworks_base/tree/lineage-22.2), [23.2](https://github.com/LineageOS/android_frameworks_base/tree/lineage-23.2) and [24.0](https://github.com/LineageOS/android_frameworks_base/tree/lineage-24.0) (Android 15, 16 and 17) | Every member that the contract requires on each version, and the layer order, found in the source on 2026-12-30 | Device APK verification and runtime behavior |
 
 LineageOS and Infinity-X report the fingerprint of the stock system, so the bootstrapping code checks `ro.build.flavor` instead, such as `lineage_guacamoleb-userdebug` or `infinity_guacamoleb-user`, rather than a dated build ID. It verifies required class, field and method signatures before it installs hooks. Known Android 15 and 16 differences are conditional. Required safety signals remain mandatory. The hook installer can use either verified shade attachment method and selects the full UDFPS handlers by signature. Missing optional media-art fields only affect that artwork source. The app never rewrites SystemUI or intercepts input for its overlay.
