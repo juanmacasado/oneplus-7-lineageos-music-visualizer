@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">YAAP Music Visualizer</string>
+    <string name="settings_subtitle">Album artwork and audio visualizer on the lock screen</string>
+    <string name="unsupported_device">Preview only. This module requires YAAP on OnePlus 12.</string>
+
+    <string name="section_status">Module status</string>
+    <string name="status_checking">Checking…</string>
+    <string name="status_active">Active</string>
+    <string name="status_active_detail">The module is running in SystemUI.</string>
+    <string name="status_active_off_detail">The module is running in SystemUI. Both effects are off.</string>
+    <string name="status_waiting">Loaded</string>
+    <string name="status_waiting_detail">The module is starting. Lock the phone once to finish.</string>
+    <string name="status_update">Update not loaded yet</string>
+    <string name="status_update_detail">SystemUI still runs the previous version. Reload SystemUI in your Xposed manager or reboot.</string>
+    <string name="status_not_loaded">Not loaded</string>
+    <string name="status_not_loaded_detail">SystemUI did not answer. Enable the module for System UI in your Xposed manager, then reload SystemUI or reboot. This also appears right after updating from 0.4.0-alpha.4 or earlier.</string>
+    <string name="status_incompatible">Not compatible with this build</string>
+    <string name="status_incompatible_detail">This YAAP build changed something the module needs, so it stays off. Check for a new version, or report it with the diagnostic below.</string>
+    <string name="status_stopped">Stopped after an error</string>
+    <string name="status_stopped_detail">The module turned itself off until SystemUI restarts. Reload SystemUI to try again. If it keeps happening, report it with the diagnostic below.</string>
+    <string name="status_paused">Paused for safety</string>
+    <string name="status_paused_detail">SystemUI restarted several times in a row, each within a minute, so the module stays off. It may not be the cause. Tap Try again when you want to run it.</string>
+    <string name="status_resuming">Ready to try again</string>
+    <string name="status_resuming_detail">Reload SystemUI in your Xposed manager or reboot to run the module.</string>
+    <string name="status_try_again">Try again</string>
+    <string name="status_copy">Copy diagnostic</string>
+
+    <string name="section_artwork">Album artwork</string>
+    <string name="artwork_toggle">Full-screen album artwork</string>
+    <string name="artwork_privacy_note">Hidden when the lock screen hides notifications or media.</string>
+    <string name="preview">Preview</string>
+    <string name="blur">Blur</string>
+    <string name="dimming">Dimming</string>
+
+    <string name="section_pulse">Pulse</string>
+    <string name="pulse_toggle">Audio visualizer</string>
+    <string name="pulse_style">Style</string>
+    <string name="style_solid">Solid bars</string>
+    <string name="style_fading_blocks">Fading blocks</string>
+    <string name="style_neon">Neon glow</string>
+    <string name="style_meter">Analog meter</string>
+    <string name="style_minimal_wave">Minimal wave</string>
+    <string name="style_sparkles">Sparkles</string>
+    <string name="style_matrix">Matrix</string>
+    <string name="style_particles">Particles</string>
+    <string name="style_waveform">Waveform</string>
+    <string name="pulse_color">Color</string>
+    <string name="bass_haptics">Bass vibration</string>
+    <string name="haptics_off">Off</string>
+    <string name="haptics_with_pulse">Only while Pulse is shown</string>
+    <string name="haptics_while_playing">Whenever music plays</string>
+    <string name="bass_haptics_note">A light tick on bass beats. Follows Android\'s media vibration setting. \"Whenever music plays\" keeps listening with the screen off and uses more battery.</string>
+    <string name="color_custom">Custom color</string>
+    <string name="color_album">Album artwork, as in Android\'s media player</string>
+    <string name="color_album_vivid">Album artwork, most vivid color</string>
+    <string name="color_accent">System accent</string>
+    <string name="color_lava_lamp">Lava lamp</string>
+    <string name="prefer_player_session">Prefer player audio session (experimental)</string>
+    <string name="bars">Bars</string>
+    <string name="maximum_height">Maximum height</string>
+    <string name="bottom_offset">Bottom offset</string>
+    <string name="bar_spacing">Bar spacing</string>
+    <string name="corner_radius">Corner radius</string>
+    <string name="updates_per_second">Updates per second</string>
+    <string name="visual_gain">Visual gain</string>
+    <string name="custom_color">Custom color</string>
+    <string name="hue">Hue</string>
+    <string name="saturation">Saturation</string>
+    <string name="brightness">Brightness</string>
+    <string name="color_code">Color code</string>
+    <string name="save_color">Use color</string>
+    <string name="color_error">Use #RRGGBB</string>
+    <string name="restore_look">Restore recommended look</string>
+    <string name="restore_look_question">Artwork and Pulse go back to the recommended look. The effects stay on or off, and your players are kept.</string>
+    <string name="restore">Restore</string>
+
+    <string name="section_playback">Playback</string>
+    <string name="players">Show for</string>
+    <string name="players_all">All players</string>
+    <string name="disable_effects">Disable both effects</string>
+    <string name="footer_hint">Effects appear when music is playing and the lock screen is awake.</string>
+    <string name="version_line">%1$s · OnePlus 12</string>
+    <string name="unknown_version">Unknown version</string>
+
+    <!-- Slider readouts. -->
+    <string name="value_plain">%1$d</string>
+    <string name="value_percent">%1$d %%</string>
+    <string name="value_dp">%1$d dp</string>
+</resources>

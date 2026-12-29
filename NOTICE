@@ -1,0 +1,51 @@
+YAAP Music Visualizer
+Copyright 2026 YAAP Music Visualizer contributors
+
+The original module source in this repository is distributed under
+GPL-3.0-or-later. Versions up to 0.4.0-alpha.3 were released under GPL-3.0-only.
+The earlier development version of this source was licensed under Apache-2.0.
+Its attribution is retained below and its license is in LICENSES/Apache-2.0.txt.
+
+Copyright 2026 YAAP Music Enhancer contributors
+
+The Pulse styles in app/src/main/java/io/github/juanmacasado/musicvisualizer/ui/pulse
+(fading blocks, neon, analog meter, minimal wave, sparkles, Matrix, particles and
+waveform), the lava lamp and accent color modes and the bass beat detection in
+core/BassBeatDetector.java follow the Pulse visualizer of
+SystemUI by The AxionAOSP Project, the crDroid Android Project and Lunaris AOSP,
+as shipped in Project Infinity X. That code is licensed under Apache-2.0 (see
+LICENSES/Apache-2.0.txt) and carries these notices:
+
+Copyright (C) 2025 The AxionAOSP Project
+Copyright (C) 2025-2026 crDroid Android Project
+Copyright (C) 2024-2026 Lunaris AOSP
+
+It was rewritten in Java for this module: the styles draw normalized,
+logarithmically banded levels inside the Pulse band, use frame time instead of
+frame counts and avoid per-frame allocation.
+
+The files in app/src/main/java/io/github/juanmacasado/musicvisualizer/material
+come from material-color-utilities by Google LLC
+(https://github.com/material-foundation/material-color-utilities, java/,
+commit fac5217ed82f), licensed under Apache-2.0. They keep their original
+copyright headers; only the package names were changed.
+
+Copyright 2021 Google LLC
+
+The album color in core/AlbumAccent.java follows the seed color selection of
+ColorScheme in the Android Open Source Project's SystemUI, licensed under
+Apache-2.0, rewritten in Java.
+
+Copyright (C) 2021 The Android Open Source Project
+
+The vivid album color in core/VividColor.java follows the swatch filter, target
+ranges and weights of the AndroidX Palette library, and the order in which the
+lock screen visualizer of CyanogenMod and LineageOS tried them, both licensed
+under Apache-2.0, rewritten in Java.
+
+Copyright 2018 The Android Open Source Project
+Copyright (C) 2015 The CyanogenMod Project
+
+YAAP, Android, Vector, NeoZygisk and Poweramp are separate upstream projects.
+This repository does not include their APKs, source trees or signing keys.
+The Xposed API is a compile-time dependency only.

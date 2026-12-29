@@ -1,0 +1,58 @@
+name: Bug report
+description: Something does not work on YAAP for OnePlus 12.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep logs short and remove device serials, account names and media titles.
+        Report security problems privately instead (see the link on the previous page).
+  - type: textarea
+    id: diagnostic
+    attributes:
+      label: Diagnostic
+      description: Tap **Copy diagnostic** in the app and paste it here. If the app does not open, write the module version instead.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: rom
+    attributes:
+      label: YAAP version
+      description: The full version name from Settings → About phone.
+      placeholder: 17-Vanilla-waffle-20261208
+    validations:
+      required: true
+  - type: input
+    id: framework
+    attributes:
+      label: Xposed framework
+      placeholder: Vector 2.2 with NeoZygisk 2.4
+    validations:
+      required: true
+  - type: dropdown
+    id: feature
+    attributes:
+      label: Affected feature
+      options:
+        - Album artwork
+        - Pulse visualizer
+        - Both effects
+        - Settings app
+        - Unlocking or SystemUI stability
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened
+      description: Steps to reproduce, what you expected and what happened instead. Mention the music app and audio route (speaker, Bluetooth, USB).
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log excerpt
+      description: The shortest relevant part of `adb logcat -s YAAPMusicVisualizer`.
+      render: text

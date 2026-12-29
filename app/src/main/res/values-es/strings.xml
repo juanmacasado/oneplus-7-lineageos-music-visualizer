@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_subtitle">Portada del álbum y visualizador de audio en la pantalla de bloqueo</string>
+    <string name="unsupported_device">Solo vista previa. Este módulo necesita YAAP en el OnePlus 12.</string>
+
+    <string name="section_status">Estado del módulo</string>
+    <string name="status_checking">Comprobando…</string>
+    <string name="status_active">Activo</string>
+    <string name="status_active_detail">El módulo está funcionando en SystemUI.</string>
+    <string name="status_active_off_detail">El módulo está funcionando en SystemUI. Los dos efectos están apagados.</string>
+    <string name="status_waiting">Cargado</string>
+    <string name="status_waiting_detail">El módulo está arrancando. Bloquea el móvil una vez para terminar.</string>
+    <string name="status_update">Actualización sin cargar</string>
+    <string name="status_update_detail">SystemUI sigue con la versión anterior. Recarga SystemUI en tu gestor de Xposed o reinicia el móvil.</string>
+    <string name="status_not_loaded">Sin cargar</string>
+    <string name="status_not_loaded_detail">SystemUI no ha contestado. Activa el módulo para la interfaz del sistema en tu gestor de Xposed y después recarga SystemUI o reinicia el móvil. También aparece justo después de actualizar desde la 0.4.0-alpha.4 o una anterior.</string>
+    <string name="status_incompatible">No compatible con esta versión de YAAP</string>
+    <string name="status_incompatible_detail">Esta versión de YAAP ha cambiado algo que el módulo necesita, así que se queda apagado. Mira si hay una versión nueva o avisa del problema con el diagnóstico de abajo.</string>
+    <string name="status_stopped">Parado por un error</string>
+    <string name="status_stopped_detail">El módulo se ha apagado hasta que se reinicie SystemUI. Recarga SystemUI para volver a intentarlo. Si sigue pasando, avisa con el diagnóstico de abajo.</string>
+    <string name="status_paused">En pausa por seguridad</string>
+    <string name="status_paused_detail">SystemUI se ha reiniciado varias veces seguidas, cada una en menos de un minuto, así que el módulo sigue apagado. Puede que no sea la causa. Pulsa Reintentar cuando quieras que vuelva a funcionar.</string>
+    <string name="status_resuming">Listo para reintentar</string>
+    <string name="status_resuming_detail">Recarga SystemUI en tu gestor de Xposed o reinicia el móvil para que el módulo funcione.</string>
+    <string name="status_try_again">Reintentar</string>
+    <string name="status_copy">Copiar diagnóstico</string>
+
+    <string name="section_artwork">Portada del álbum</string>
+    <string name="artwork_toggle">Portada a pantalla completa</string>
+    <string name="artwork_privacy_note">No se muestra si la pantalla de bloqueo oculta las notificaciones o el contenido multimedia.</string>
+    <string name="preview">Vista previa</string>
+    <string name="blur">Desenfoque</string>
+    <string name="dimming">Oscurecimiento</string>
+
+    <string name="section_pulse">Pulse</string>
+    <string name="pulse_toggle">Visualizador de audio</string>
+    <string name="pulse_style">Estilo</string>
+    <string name="style_solid">Barras sólidas</string>
+    <string name="style_fading_blocks">Bloques que se desvanecen</string>
+    <string name="style_neon">Brillo neón</string>
+    <string name="style_meter">Indicador analógico</string>
+    <string name="style_minimal_wave">Onda mínima</string>
+    <string name="style_sparkles">Destellos</string>
+    <string name="style_matrix">Matrix</string>
+    <string name="style_particles">Partículas</string>
+    <string name="style_waveform">Forma de onda</string>
+    <string name="pulse_color">Color</string>
+    <string name="bass_haptics">Vibración con los graves</string>
+    <string name="haptics_off">Desactivada</string>
+    <string name="haptics_with_pulse">Solo mientras se ve Pulse</string>
+    <string name="haptics_while_playing">Siempre que suene música</string>
+    <string name="bass_haptics_note">Un toque suave con cada golpe de graves. Respeta el ajuste de vibración multimedia de Android. «Siempre que suene música» sigue escuchando con la pantalla apagada y gasta más batería.</string>
+    <string name="color_custom">Color personalizado</string>
+    <string name="color_album">Portada, como el reproductor de Android</string>
+    <string name="color_album_vivid">Portada, el color más vivo</string>
+    <string name="color_accent">Color de acento del sistema</string>
+    <string name="color_lava_lamp">Lámpara de lava</string>
+    <string name="prefer_player_session">Preferir la sesión de audio del reproductor (experimental)</string>
+    <string name="bars">Barras</string>
+    <string name="maximum_height">Altura máxima</string>
+    <string name="bottom_offset">Separación inferior</string>
+    <string name="bar_spacing">Espacio entre barras</string>
+    <string name="corner_radius">Radio de las esquinas</string>
+    <string name="updates_per_second">Actualizaciones por segundo</string>
+    <string name="visual_gain">Ganancia visual</string>
+    <string name="custom_color">Color personalizado</string>
+    <string name="hue">Tono</string>
+    <string name="saturation">Saturación</string>
+    <string name="brightness">Brillo</string>
+    <string name="color_code">Código del color</string>
+    <string name="save_color">Usar color</string>
+    <string name="color_error">Usa #RRGGBB</string>
+    <string name="restore_look">Restaurar el aspecto recomendado</string>
+    <string name="restore_look_question">La portada y Pulse vuelven al aspecto recomendado. Los efectos siguen encendidos o apagados como estaban y se conservan tus reproductores.</string>
+    <string name="restore">Restaurar</string>
+
+    <string name="section_playback">Reproducción</string>
+    <string name="players">Mostrar con</string>
+    <string name="players_all">Todos los reproductores</string>
+    <string name="disable_effects">Apagar los dos efectos</string>
+    <string name="footer_hint">Los efectos aparecen cuando suena música y la pantalla de bloqueo está encendida.</string>
+    <string name="version_line">%1$s · OnePlus 12</string>
+    <string name="unknown_version">Versión desconocida</string>
+
+    <!-- Slider readouts. -->
+    <string name="value_plain">%1$d</string>
+    <string name="value_percent">%1$d %%</string>
+    <string name="value_dp">%1$d dp</string>
+</resources>
