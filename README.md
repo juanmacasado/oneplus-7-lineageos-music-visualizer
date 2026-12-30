@@ -6,6 +6,9 @@
 
 Full-screen album artwork and a real FFT audio visualizer on the lock screen of **LineageOS** and **Infinity-X** on the **OnePlus 7 (`guacamoleb`)**, as an Xposed module for SystemUI.
 
+> [!IMPORTANT]
+> This project continues in [OnePlus Music Visualizer](https://github.com/juanmacasado/oneplus-music-visualizer), one app for several OnePlus phones and ROMs, including the OnePlus 7. This repository is archived. To move to the new app, uninstall this one, install the new one, enable it for System UI in your Xposed manager and set your options again.
+
 > **Unofficial project.** LineageOS Music Visualizer is independent and is not affiliated with, or endorsed by, LineageOS or Infinity-X. Please report problems here, not to them.
 
 ## Features
